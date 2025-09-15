@@ -1042,16 +1042,16 @@ def delta_dots_plotter(
         for j in i:
             if i.index(j) != 0:
                 temp_df_exp = delta_plot_data[
-                    delta_plot_data[xvar].str.contains(j)
+                    delta_plot_data[xvar].str.contains(j, regex=False)
                 ].reset_index(drop=True)
                 if is_paired == "baseline":
                     temp_df_cont = delta_plot_data[
-                        delta_plot_data[xvar].str.contains(i[0])
+                        delta_plot_data[xvar].str.contains(i[0], regex=False)
                     ].reset_index(drop=True)
                 elif is_paired == "sequential":
                     temp_df_cont = delta_plot_data[
                         delta_plot_data[xvar].str.contains(
-                            i[i.index(j) - 1]
+                            i[i.index(j) - 1], regex=False
                         )
                     ].reset_index(drop=True)
                 delta_df = temp_df_exp.copy()
